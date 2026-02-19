@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>RP Hypertrophy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #fff; min-height: 100vh; }
+    
+    .header { background: #0a0a0f; padding: 1rem; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #222; }
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 700; font-size: 1.1rem; }
+    .week-nav { display: flex; align-items: center; gap: 0.8rem; }
+    .week-btn { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+    .week-num { font-weight: 600; }
+    
+    .day-bar { display: flex; gap: 0.3rem; padding: 0.8rem 0.5rem; overflow-x: auto; background: #0a0a0f; border-bottom: 1px solid #222; }
+    .day-btn { background: #1a1a1a; border: none; color: #888; padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
+    .day-btn.active { background: #e63946; color: #fff; }
+    
+    .day-title { padding: 1rem; }
+    .day-title h1 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+    .day-title p { color: #666; font-size: 0.85rem; }
+    
+    .stats { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; }
+    .stat { background: #1a1a1a; flex: 1; padding: 0.8rem; border-radius: 10px; text-align: center; }
+    .stat-num { font-size: 1.3rem; font-weight: 700; color: #e63946; }
+    .stat-label { font-size: 0.7rem; color: #666; }
+    
+    .exercises { padding: 0 1rem 6rem; }
+    .exercise { background: #1a1a1a; border-radius: 12px; padding: 1rem; margin-bottom: 0.8rem; }
+    .exercise.completed { opacity: 0.5; }
+    
+    .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+    .exercise-name { font-weight: 600; font-size: 1rem; }
+    .checkbox { width: 24px; height: 24px; border: 2px solid #444; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .checkbox.checked { background: #2ecc71; border-color: #2ecc71; }
+    .checkbox.checked::after { content: '✓'; font-size: 0.9rem; }
+    
+    .sets { display: flex; flex-direction: column; gap: 0.5rem; }
+    .set-row { display: flex; align-items: center; gap: 0.5rem; }
+    .set-num { color: #666; font-size: 0.8rem; width: 35px; }
+    .set-inputs { display: flex; gap: 0.4rem; flex: 1; }
+    .set-input { background: #252525; border: 1px solid #333; color: #fff; padding: 0.5rem; border-radius: 6px; width: 60px; text-align: center; font-size: 0.9rem; }
+    .set-input::placeholder { color: #555; }
+    .weight-label { font-size: 0.75rem; color: #555; }
+    
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0a0a0f; border-top: 1px solid #222; display: flex; padding: 0.5rem 0; }
+    .nav-item { flex: 1; text-align: center; padding: 0.5rem; color: #666; text-decoration: none; font-size: 0.7rem; }
+    .nav-item.active { color: #e63946; }
+    .nav-icon { font-size: 1.4rem; display: block; margin-bottom: 0.2rem; }
+    
+    .complete-day { background: #e63946; border: none; color: #fff; width: calc(100% - 2rem); margin: 0 1rem 1rem; padding: 1rem; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    
+    @media (max-width: 400px) {
+      .set-input { width: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">RP Hypertrophy</div>
+      <div class="week-nav">
+        <button class="week-btn" onclick="changeWeek(-1)">←</button>
+        <span class="week-num">Week <span id="weekNum">1</span></span>
+        <button class="week-btn" onclick="changeWeek(1)">→</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="day-bar" id="dayBar"></div>
+  
+  <div class="day-title">
+    <h1 id="dayName">Monday — Push</h1>
+    <p id="dayType">Weights + Calisthenics</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="doneCount">0</div>
+      <div class="stat-label">Done</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="volume">0</div>
+      <div class="stat-label">kg</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="streak">0</div>
+      <div class="stat-label">Streak</div>
+    </div>
+  </div>
+
+  <div class="exercises" id="exercises"></div>
+  
+  <button class="complete-day" onclick="completeDay()">✓ Complete Day</button>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <span class="nav-icon">🏋️</span>Workout
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📅</span>Mesos
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📋</span>Templates
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">💪</span>Exercises
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">⋯</span>More
+    </a>
+  </nav>
+
+  <script>
+    const program = {
+      1: {
+        1: { name: 'Monday — Push', type: 'Chest Focus', exercises: [
+          { name: 'Incline Bench Press', sets: [{w: 60, r: 8}, {w: 60, r: 7}, {w: 60, r: 6}, {w: 60, r: 6}], prog: 2.5 },
+          { name: 'Push-ups', sets: [{w: 0, r: 15}, {w: 0, r: 12}, {w: 0, r: 10}, {w: 0, r: 10}], prog: 0 },
+          { name: 'Pike Push-ups', sets: [{w: 0, r: 12}, {w: 0, r: 10}, {w: 0, r: 10}], prog: 0 },
+          { name: 'Dips', sets: [{w: 10, r: 12}, {w: 10, r: 10}, {w: 10, r: 10}], prog: 2.5 },
+          { name: 'Lateral Raises', sets: [{w: 8, r: 15}, {w: 8, r: 15}, {w: 8, r: 12}], prog: 1 },
+        ]},
+        2: { name: 'Tuesday — Pull', type: 'Back + Biceps', exercises: [
+          { name: 'Weighted Pull-ups', sets: [{w: 10, r: 8}, {w: 10, r: 7}, {w: 10, r: 6}, {w: 10, r: 6}], prog: 2.5 },
+          { name: 'Barbell Rows', sets: [{w: 50, r: 10}, {w: 50, r: 10}, {w: 50, r: 8}], prog: 2.5 },
+          { name: 'Face Pulls', sets: [{w: 12, r: 15}, {w: 12, r: 15}, {w: 12, r: 12}], prog: 1 },
+          { name: 'Bicep Curls', sets: [{w: 12, r: 12}, {w: 12, r: 10}, {w: 12, r: 10}], prog: 1 },
+        ]},
+        3: { name: 'Wednesday', type: 'Recovery', exercises: [
+          { name: 'Plank', sets: [{w: 0, r: 60}, {w: 0, r: 60}, {w: 0, r: 60}], prog: 0 },
+          { name: 'Hollow Body', sets: [{w: 0, r: 30}, {w: 0, r: 30}, {w: 0, r: 30}], prog: 0 },
+        ]},
+        4: { name: 'Thursday — Legs', type: 'KOT Method', exercises: [
+          { name: 'ATG Split Squat', sets: [{w: 0, r: 8}, {w: 0, r: 8}, {w: 0, r: 7}, {w: 0, r: 7}], prog: 2 },
+          { name: 'Barbell Squat', sets: [{w: 80, r: 8}, {w: 80, r: 6}, {w: 80, r: 6}, {w: 80, r: 5}], prog: 5 },
+          { name: 'Nordic Curls', sets: [{w: 0, r: 6}, {w: 0, r: 5}, {w: 0, r: 5}], prog: 1 },
+          { name: 'Leg Press', sets: [{w: 100, r: 12}, {w: 100, r: 10}, {w: 100, r: 10}], prog: 10 },
+        ]},
+        5: { name: 'Friday', type: 'Calisthenics', exercises: [
+          { name: 'Pull-ups', sets: [{w: 0, r: 10}, {w: 0, r: 8}, {w: 0, r: 8}, {w: 0, r: 6}, {w: 0, r: 6}], prog: 1 },
+          { name: 'Push-ups', sets: [{w: 0, r: 20}, {w: 0, r: 18}, {w: 0, r: 15}, {w: 0, r: 15}], prog: 0 },
+          { name: 'Dips', sets: [{w: 10, r: 15}, {w: 10, r: 12}, {w: 10, r: 12}], prog: 2.5 },
+        ]},
+        6: { name: 'Saturday', type: 'Deadlift', exercises: [
+          { name: 'Deadlift', sets: [{w: 100, r: 5}, {w: 100, r: 5}, {w: 100, r: 5}, {w: 100, r: 5}], prog: 5 },
+          { name: 'Romanian Deadlift', sets: [{w: 60, r: 10}, {w: 60, r: 8}, {w: 60, r: 8}], prog: 2.5 },
+          { name: 'Chin-ups', sets: [{w: 0, r: 10}, {w: 0, r: 8}, {w: 0, r: 8}], prog: 0 },
+        ]},
+        7: { name: 'Sunday', type: 'Rest', exercises: [] }
+      }
+    };
+
+    let week = 1, day = 1;
+    let data = JSON.parse(localStorage.getItem('rpData')) || {};
+
+    function init() {
+      renderDays();
+      loadDay();
+      updateStats();
+    }
+
+    function changeWeek(d) { week = Math.max(1, Math.min(16, week + d)); document.getElementById('weekNum').textContent = week; loadDay(); }
+    function setDay(d) { day = d; renderDays(); loadDay(); }
+
+    function renderDays() {
+      const names = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      document.getElementById('dayBar').innerHTML = names.map((n,i) => 
+        `<button class="day-btn ${i+1===day?'active':''}" onclick="setDay(${i+1})">${n}</button>`
+      ).join('');
+    }
+
+    function loadDay() {
+      const d = program[1][day];
+      document.getElementById('dayName').textContent = d.name;
+      document.getElementById('dayType').textContent = d.type;
+      
+      const key = `w${week}d${day}`;
+      const saved = data[key] || { done: false, ex: [] };
+      
+      document.getElementById('exercises').innerHTML = d.exercises.map((ex, i) => {
+        const s = saved.ex[i] || { done: false, sets: ex.sets.map(s => ({...s})) };
+        return `
+          <div class="exercise ${s.done?'completed':''}">
+            <div class="exercise-header">
+              <span class="exercise-name">${ex.name}</span>
+              <div class="checkbox ${s.done?'checked':''}" onclick="toggleEx(${i})"></div>
+            </div>
+            <div class="sets">
+              ${ex.sets.map((set, si) => `
+                <div class="set-row">
+                  <span class="set-num">Set ${si+1}</span>
+                  <div class="set-inputs">
+                    <input type="number" class="set-input" value="${s.sets[si].w || ''}" placeholder="+kg" onchange="updateSet(${i},${si},'w',this.value)">
+                    <input type="number" class="set-input" value="${s.sets[si].r || ''}" placeholder="reps" onchange="updateSet(${i},${si},'r',this.value)">
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleEx(i) {
+      const key = `w${week}d${day}`;
+      if (!data[key]) data[key] = { done: false, ex: [] };
+      if (!data[key].ex[i]) data[key].ex[i] = { done: false, sets: program[1][day].exercises[i].sets.map(s => ({...s})) };
+      data[key].ex[i].done = !data[key].ex[i].done;
+      save();
+      loadDay();
+      updateStats();
+    }
+
+    function updateSet(exi, si, f, v) {
+      const key = `w${week}d${day}`;
+      if (!data[key]) data[key] = { done: false, ex: [] };
+      if (!data[key].ex[exi]) data[key].ex[exi] = { done: false, sets: program[1][day].exercises[exi].sets.map(s => ({...s})) };
+      data[key].ex[exi].sets[si][f] = parseFloat(v) || 0;
+      save();
+      updateStats();
+    }
+
+    function completeDay() {
+      const key = `w${week}d${day}`;
+      data[key] = data[key] || { done: false, ex: [] };
+      data[key].done = !data[key].done;
+      save();
+      updateStats();
+      
+      if (day === 7 && week < 16) { week++; day=1; document.getElementById('weekNum').textContent = week; }
+      loadDay();
+    }
+
+    function updateStats() {
+      let done = 0, vol = 0, streak = 0;
+      for (let d = 1; d <= 7; d++) {
+        const k = `w${week}d${d}`;
+        if (data[k]?.done) {
+          done++;
+          if (data[k].ex) data[k].ex.forEach(e => {
+            if (e.sets) e.sets.forEach(s => vol += (s.w || 0) * (s.r || 0));
+          });
+        }
+      }
+      for (let w = week; w >= 1; w--) {
+        let wd = 0;
+        for (let d = 1; d <= 7; d++) if (data[`w${w}d${d}`]?.done) wd++;
+        if (wd >= 5) streak++; else break;
+      }
+      document.getElementById('doneCount').textContent = done;
+      document.getElementById('volume').textContent = vol.toLocaleString();
+      document.getElementById('streak').textContent = streak;
+    }
+
+    function save() { localStorage.setItem('rpData', JSON.stringify(data)); }
+
+    init();
+  </script>
+</body>
+</html>
