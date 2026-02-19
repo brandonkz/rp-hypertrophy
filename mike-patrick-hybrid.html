@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Mike + Patrick Hybrid — RP Hypertrophy</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .program-header { background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%); padding: 2rem; border-radius: 20px; margin-bottom: 2rem; }
+    .program-header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .program-header p { opacity: 0.9; font-size: 0.95rem; }
+    .day-card { background: var(--bg-card); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .day-name { font-weight: 700; font-size: 1.2rem; }
+    .day-type { font-size: 0.85rem; opacity: 0.7; padding: 0.3rem 0.8rem; border-radius: 20px; background: var(--bg-secondary); }
+    .day-type.push { background: #3b82f6; }
+    .day-type.pull { background: #10b981; }
+    .day-type.legs { background: #f59e0b; }
+    .day-type.recovery { background: #8b5cf6; }
+    .day-type.full { background: #ec4899; }
+    .exercise { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .exercise:last-child { border-bottom: none; }
+    .exercise-name { font-weight: 600; margin-bottom: 0.3rem; }
+    .exercise-details { font-size: 0.9rem; opacity: 0.7; }
+    .exercise-notes { font-size: 0.8rem; opacity: 0.6; margin-top: 0.3rem; font-style: italic; }
+    .warmup { border-left: 3px solid #fbbf24; padding-left: 0.8rem; margin-bottom: 0.8rem; }
+    .main { border-left: 3px solid #10b981; padding-left: 0.8rem; }
+    .notes-section { background: var(--bg-card); padding: 1.5rem; border-radius: 16px; margin-top: 2rem; }
+    .notes-section h3 { margin-bottom: 1rem; }
+    .notes-section ul { padding-left: 1.2rem; }
+    .notes-section li { margin-bottom: 0.5rem; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="container" style="max-width:800px;margin:0 auto;padding:2rem 1rem;">
+    <a href="index.html" style="color:var(--text-secondary);text-decoration:none;display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;">← Back to App</a>
+    
+    <div class="program-header">
+      <h1>🏋️ Mike + Patrick Hybrid</h1>
+      <p>Hypertrophy • Knee Health • Calisthenics</p>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Monday — Push</span>
+        <span class="day-type push">Weights + Calisthenics</span>
+      </div>
+      <div class="exercise warmup">
+        <div class="exercise-name">Warm-up</div>
+        <div class="exercise-details">Band Pull-aparts 3x20 • Scapular Push-ups 2x15</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Incline Bench Press</div>
+        <div class="exercise-details">4x6-8 → superset with Push-ups 4x15</div>
+        <div class="exercise-notes">30-45° incline. Work to 1-3 RIR.</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Pike Push-ups</div>
+        <div class="exercise-details">3x10-12 (hips high, load delts)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Dips</div>
+        <div class="exercise-details">3x12-15 (add weight when comfortable)</div>
+        <div class="exercise-notes">Final set to true failure.</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Lateral Raises</div>
+        <div class="exercise-details">4x15-20 (light, controlled, full ROM)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Diamond Push-ups</div>
+        <div class="exercise-details">3x15</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Tuesday — Pull</span>
+        <span class="day-type pull">Weights + Calisthenics</span>
+      </div>
+      <div class="exercise warmup">
+        <div class="exercise-name">Warm-up</div>
+        <div class="exercise-details">Dead Hangs 3x30s • Scapular Pull-ups 2x10</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Weighted Pull-ups</div>
+        <div class="exercise-details">4x6-8</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Barbell or DB Rows</div>
+        <div class="exercise-details">4x8 (full stretch at bottom — lengthened position)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Face Pulls</div>
+        <div class="exercise-details">3x15-20 (external rotation health — non-negotiable)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Inverted Rows</div>
+        <div class="exercise-details">3x12</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Bicep Curls</div>
+        <div class="exercise-details">3x10-12 (slow eccentric, 2-3 seconds down)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Chin-ups</div>
+        <div class="exercise-details">3x8</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Wednesday — Active Recovery</span>
+        <span class="day-type recovery">Core + Mobility</span>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Backward Walking</div>
+        <div class="exercise-details">15 min — knee health prep for Thursday</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Core Work</div>
+        <div class="exercise-details">Plank 3x60s • Hollow Body Hold 3x30s • Ab Wheel 3x10 • Hanging Leg Raises 3x12 • Dead Bug 3x10/side</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Thursday — Legs (KOT Method)</span>
+        <span class="day-type legs">Weights + KOT</span>
+      </div>
+      <div class="exercise warmup">
+        <div class="exercise-name">Warm-up — Non-Negotiable</div>
+        <div class="exercise-details">Tibialis Raises 3x25 • Backward Walking 5-10 min • Hip 90/90 Stretches 2 min/side</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">ATG Split Squat</div>
+        <div class="exercise-details">4x8 each leg (prioritise depth, heel down)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Barbell Squat</div>
+        <div class="exercise-details">4x6 (full depth, knees track naturally)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Nordic Hamstring Curl</div>
+        <div class="exercise-details">3x5-8 (lower slowly, use hands on return)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Elevated Step-ups</div>
+        <div class="exercise-details">3x10 each leg (box at knee height)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Leg Press</div>
+        <div class="exercise-details">3x10 (feet high for hamstring)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Squat Jumps</div>
+        <div class="exercise-details">3x8 (power finisher)</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Friday — Full Body Calisthenics</span>
+        <span class="day-type full">Bodyweight</span>
+      </div>
+      <div class="exercise warmup">
+        <div class="exercise-name">Warm-up</div>
+        <div class="exercise-details">Backward Walking 5 min • Arm Circles, Leg Swings, World's Greatest Stretch 5 min</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Pull-ups</div>
+        <div class="exercise-details">5x8</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Push-ups</div>
+        <div class="exercise-details">4x20</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Dips</div>
+        <div class="exercise-details">3x15</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Pike Push-ups</div>
+        <div class="exercise-details">3x12</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Pistol Squat Progressions</div>
+        <div class="exercise-details">3x6 each leg (assisted if needed)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Inverted Rows</div>
+        <div class="exercise-details">3x12</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Burpees</div>
+        <div class="exercise-details">3x10</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Saturday — Deadlift + Posterior Chain</span>
+        <span class="day-type pull">KOT Influence</span>
+      </div>
+      <div class="exercise warmup">
+        <div class="exercise-name">Warm-up</div>
+        <div class="exercise-details">Tibialis Raises 2x20 • Backward Walking 5 min • Hip Hinges with dowel 2x10</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Deadlift</div>
+        <div class="exercise-details">4x5 (leave 2-3 reps in tank)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Romanian Deadlifts</div>
+        <div class="exercise-details">3x8 (full stretch at bottom)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Nordic Hamstring Curls</div>
+        <div class="exercise-details">3x6 (lower intensity than Thursday)</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Single-leg DB RDL</div>
+        <div class="exercise-details">3x10 each leg</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Back Extensions</div>
+        <div class="exercise-details">3x15</div>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Chin-ups</div>
+        <div class="exercise-details">3x8</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-name">Sunday — Full Rest</span>
+        <span class="day-type recovery">Genuinely Rest</span>
+      </div>
+      <div class="exercise main">
+        <div class="exercise-name">Rest</div>
+        <div class="exercise-details">Walk if you want. Stretch if it feels good. Eat well. Sleep as much as possible.</div>
+        <div class="exercise-notes">This is when the adaptation happens — training is just the stimulus.</div>
+      </div>
+    </div>
+
+    <div class="notes-section">
+      <h3>📋 Programming Notes</h3>
+      <ul>
+        <li><strong>Mesocycle (Dr. Mike):</strong> 4-6 weeks. Start week 1 at lower end of sets. Add 1 set/muscle/week. Week 6 = deload (volume -50%, weights -30-40%).</li>
+        <li><strong>KOT Progression (Ben Patrick):</strong> ATG split squat depth + Nordic curl strength are long-term markers. Track them monthly.</li>
+        <li><strong>Weekly Volume:</strong> Chest ~14 sets | Shoulders ~12 | Back ~16 | Biceps ~8 | Triceps ~10 | Quads ~14 | Hamstrings ~10 | Calves ~10 — all within MAV.</li>
+        <li><strong>RIR Guide:</strong> 1-3 RIR on hypertrophy sets. Leave 2-3 reps in the tank on deadlifts.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
