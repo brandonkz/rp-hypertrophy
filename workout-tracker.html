@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>RP Hypertrophy - Workout Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #e63946;
+      --primary-dark: #c1121f;
+      --bg: #0a0a0f;
+      --bg-secondary: #16161d;
+      --bg-card: #1e1e2a;
+      --text: #ffffff;
+      --text-secondary: #a0a0b0;
+      --success: #2ecc71;
+      --warning: #f39c12;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    
+    .header { background: rgba(10,10,15,0.95); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .header-content { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .week-selector { display: flex; align-items: center; gap: 1rem; }
+    .week-nav { background: var(--: none; colorbg-card); border: var(--text); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 1.2rem; }
+    .week-display { font-weight: 600; font-size: 1.1rem; }
+    
+    .container { max-width: 800px; margin: 0 auto; padding: 1.5rem; }
+    
+    .day-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+    .day-tab { background: var(--bg-card); border: none; color: var(--text-secondary); padding: 0.7rem 1rem; border-radius: 8px; cursor: pointer; white-space: nowrap; font-size: 0.85rem; transition: all 0.3s; }
+    .day-tab.active { background: var(--primary); color: white; }
+    
+    .day-info { margin-bottom: 1.5rem; }
+    .day-info h1 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .day-info p { color: var(--text-secondary); font-size: 0.9rem; }
+    
+    .exercise-card { background: var(--bg-card); border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; transition: all 0.3s; }
+    .exercise-card.completed { opacity: 0.6; }
+    .exercise-card.completed .exercise-header { text-decoration: line-through; }
+    
+    .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .exercise-name { font-weight: 600; font-size: 1.1rem; }
+    .checkbox { width: 28px; height: 28px; border: 2px solid var(--text-secondary); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+    .checkbox.checked { background: var(--success); border-color: var(--success); }
+    .checkbox.checked::after { content: '✓'; color: white; font-size: 1rem; }
+    
+    .set-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.8rem; margin-bottom: 0.8rem; align-items: center; }
+    .set-label { font-size: 0.85rem; color: var(--text-secondary); }
+    .set-input { background: var(--bg-secondary); border: 1px solid #333; color: var(--text); padding: 0.6rem; border-radius: 8px; width: 100%; text-align: center; font-size: 1rem; }
+    .set-input:focus { outline: none; border-color: var(--primary); }
+    .progression-btn { background: var(--bg-secondary); border: none; color: var(--primary); padding: 0.5rem; border-radius: 8px; cursor: pointer; font-size: 1.2rem; }
+    
+    .complete-btn { width: 100%; background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%); border: none; color: white; padding: 1rem; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+    .complete-btn:active { transform: scale(0.98); }
+    
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,10,15,0.95); padding: 0.8rem; display: flex; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.05); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; color: var(--text-secondary); font-size: 0.7rem; text-decoration: none; padding: 0.5rem; border-radius: 12px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span { font-size: 1.4rem; }
+    
+    .stats-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+    .stat-box { flex: 1; background: var(--bg-card); padding: 1rem; border-radius: 12px; text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 0.75rem; color: var(--text-secondary); }
+    
+    .history-section { margin-top: 2rem; }
+    .history-section h3 { margin-bottom: 1rem; }
+    .history-item { background: var(--bg-card); padding: 1rem; border-radius: 12px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+    
+    @media (max-width: 600px) {
+      .set-row { grid-template-columns: 1fr 1fr; }
+      .set-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">RP Hypertrophy</div>
+      <div class="week-selector">
+        <button class="week-nav" onclick="changeWeek(-1)">←</button>
+        <span class="week-display">Week <span id="currentWeek">1</span></span>
+        <button class="week-nav" onclick="changeWeek(1)">→</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="day-tabs" id="dayTabs"></div>
+    
+    <div class="day-info">
+      <h1 id="dayTitle">Monday — Push</h1>
+      <p id="dayDesc">Weights + Calisthenics</p>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="exercisesDone">0</div>
+        <div class="stat-label">Exercises Done</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="totalVolume">0</div>
+        <div class="stat-label">kg Lifted</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="streak">0</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+    </div>
+
+    <div id="exercisesList"></div>
+    
+    <button class="complete-btn" onclick="completeDay()">✓ Complete Day</button>
+    
+    <div class="history-section">
+      <h3>Recent History</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active" onclick="showPage('workout')">
+      <span>🏋️</span>Workout
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('mesos')">
+      <span>📅</span>Mesos
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('templates')">
+      <span>📋</span>Templates
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('exercises')">
+      <span>💪</span>Exercises
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('more')">
+      <span>⋯</span>More
+    </a>
+  </nav>
+
+  <script>
+    // Program Data - Mike + Patrick Hybrid
+    const program = {
+      1: {
+        1: { name: 'Monday — Push', type: 'Weights + Calisthenics', exercises: [
+          { name: 'Incline Bench Press', sets: [{weight: 60, reps: 8}, {weight: 60, reps: 8}, {weight: 60, reps: 7}, {weight: 60, reps: 6}], progression: 2.5 },
+          { name: 'Push-ups', sets: [{weight: 0, reps: 15}, {weight: 0, reps: 12}, {weight: 0, reps: 10}, {weight: 0, reps: 10}], progression: 0 },
+          { name: 'Pike Push-ups', sets: [{weight: 0, reps: 12}, {weight: 0, reps: 10}, {weight: 0, reps: 10}], progression: 0 },
+          { name: 'Dips', sets: [{weight: 10, reps: 12}, {weight: 10, reps: 10}, {weight: 10, reps: 10}], progression: 2.5 },
+          { name: 'Lateral Raises', sets: [{weight: 8, reps: 15}, {weight: 8, reps: 15}, {weight: 8, reps: 12}, {weight: 8, reps: 12}], progression: 1 },
+        ]},
+        2: { name: 'Tuesday — Pull', type: 'Weights + Calisthenics', exercises: [
+          { name: 'Weighted Pull-ups', sets: [{weight: 10, reps: 8}, {weight: 10, reps: 7}, {weight: 10, reps: 6}, {weight: 10, reps: 6}], progression: 2.5 },
+          { name: 'Barbell Rows', sets: [{weight: 50, reps: 10}, {weight: 50, reps: 10}, {weight: 50, reps: 8}, {weight: 50, reps: 8}], progression: 2.5 },
+          { name: 'Face Pulls', sets: [{weight: 12, reps: 15}, {weight: 12, reps: 15}, {weight: 12, reps: 12}], progression: 1 },
+          { name: 'Inverted Rows', sets: [{weight: 0, reps: 12}, {weight: 0, reps: 10}, {weight: 0, reps: 10}], progression: 0 },
+          { name: 'Bicep Curls', sets: [{weight: 12, reps: 12}, {weight: 12, reps: 10}, {weight: 12, reps: 10}], progression: 1 },
+        ]},
+        3: { name: 'Wednesday — Recovery', type: 'Active Recovery', exercises: [
+          { name: 'Backward Walking', sets: [{weight: 0, reps: 15}], progression: 0 },
+          { name: 'Plank', sets: [{weight: 0, reps: 60}, {weight: 0, reps: 60}, {weight: 0, reps: 60}], progression: 5 },
+          { name: 'Hollow Body Hold', sets: [{weight: 0, reps: 30}, {weight: 0, reps: 30}, {weight: 0, reps: 30}], progression: 5 },
+        ]},
+        4: { name: 'Thursday — Legs (KOT)', type: 'Weights + KOT', exercises: [
+          { name: 'ATG Split Squat', sets: [{weight: 0, reps: 8}, {weight: 0, reps: 8}, {weight: 0, reps: 7}, {weight: 0, reps: 7}], progression: 2 },
+          { name: 'Barbell Squat', sets: [{weight: 80, reps: 8}, {weight: 80, reps: 6}, {weight: 80, reps: 6}, {weight: 80, reps: 5}], progression: 5 },
+          { name: 'Nordic Curls', sets: [{weight: 0, reps: 6}, {weight: 0, reps: 5}, {weight: 0, reps: 5}], progression: 1 },
+          { name: 'Leg Press', sets: [{weight: 100, reps: 12}, {weight: 100, reps: 10}, {weight: 100, reps: 10}], progression: 10 },
+        ]},
+        5: { name: 'Friday — Full Body', type: 'Calisthenics', exercises: [
+          { name: 'Pull-ups', sets: [{weight: 0, reps: 10}, {weight: 0, reps: 8}, {weight: 0, reps: 8}, {weight: 0, reps: 6}, {weight: 0, reps: 6}], progression: 1 },
+          { name: 'Push-ups', sets: [{weight: 0, reps: 20}, {weight: 0, reps: 18}, {weight: 0, reps: 15}, {weight: 0, reps: 15}], progression: 0 },
+          { name: 'Dips', sets: [{weight: 10, reps: 15}, {weight: 10, reps: 12}, {weight: 10, reps: 12}], progression: 2.5 },
+          { name: 'Pistol Squats', sets: [{weight: 0, reps: 6}, {weight: 0, reps: 5}, {weight: 0, reps: 5}], progression: 1 },
+        ]},
+        6: { name: 'Saturday — Deadlift', type: 'Posterior Chain', exercises: [
+          { name: 'Deadlift', sets: [{weight: 100, reps: 5}, {weight: 100, reps: 5}, {weight: 100, reps: 5}, {weight: 100, reps: 5}], progression: 5 },
+          { name: 'Romanian Deadlifts', sets: [{weight: 60, reps: 10}, {weight: 60, reps: 8}, {weight: 60, reps: 8}], progression: 2.5 },
+          { name: 'Nordic Curls', sets: [{weight: 0, reps: 6}, {weight: 0, reps: 5}, {weight: 0, reps: 5}], progression: 1 },
+          { name: 'Chin-ups', sets: [{weight: 0, reps: 10}, {weight: 0, reps: 8}, {weight: 0, reps: 8}], progression: 0 },
+        ]},
+        7: { name: 'Sunday — Rest', type: 'Recovery', exercises: [] }
+      }
+    };
+
+    // State
+    let currentWeek = 1;
+    let currentDay = 1;
+    let workoutData = JSON.parse(localStorage.getItem('rpWorkoutData')) || {};
+
+    // Initialize
+    function init() {
+      renderDayTabs();
+      loadDay();
+      renderHistory();
+      updateStats();
+    }
+
+    function changeWeek(delta) {
+      currentWeek += delta;
+      if (currentWeek < 1) currentWeek = 1;
+      if (currentWeek > 16) currentWeek = 16;
+      document.getElementById('currentWeek').textContent = currentWeek;
+      loadDay();
+    }
+
+    function setDay(day) {
+      currentDay = day;
+      document.querySelectorAll('.day-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i + 1 === day);
+      });
+      loadDay();
+    }
+
+    function renderDayTabs() {
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const tabs = document.getElementById('dayTabs');
+      tabs.innerHTML = days.map((day, i) => 
+        `<button class="day-tab ${i + 1 === currentDay ? 'active' : ''}" onclick="setDay(${i + 1})">${day}</button>`
+      ).join('');
+    }
+
+    function loadDay() {
+      const dayData = program[1][currentDay] || program[1][1];
+      document.getElementById('dayTitle').textContent = dayData.name;
+      document.getElementById('dayDesc').textContent = dayData.type;
+      
+      const key = `w${currentWeek}d${currentDay}`;
+      const saved = workoutData[key] || { completed: false, exercises: [] };
+      
+      const list = document.getElementById('exercisesList');
+      list.innerHTML = dayData.exercises.map((ex, exIdx) => {
+        const savedEx = saved.exercises[exIdx] || { done: false, sets: ex.sets.map(s => ({...s})) };
+        
+        return `
+          <div class="exercise-card ${savedEx.done ? 'completed' : ''}">
+            <div class="exercise-header">
+              <span class="exercise-name">${ex.name}</span>
+              <div class="checkbox ${savedEx.done ? 'checked' : ''}" onclick="toggleExercise(${exIdx})"></div>
+            </div>
+            ${ex.sets.map((set, setIdx) => `
+              <div class="set-row">
+                <span class="set-label">Set ${setIdx + 1}</span>
+                <input type="number" class="set-input" value="${savedEx.sets[setIdx].weight}" 
+                  onchange="updateSet(${exIdx}, ${setIdx}, 'weight', this.value)" placeholder="kg">
+                <input type="number" class="set-input" value="${savedEx.sets[setIdx].reps}" 
+                  onchange="updateSet(${exIdx}, ${setIdx}, 'reps', this.value)" placeholder="reps">
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleExercise(exIdx) {
+      const key = `w${currentWeek}d${currentDay}`;
+      if (!workoutData[key]) workoutData[key] = { completed: false, exercises: [] };
+      if (!workoutData[key].exercises[exIdx]) {
+        workoutData[key].exercises[exIdx] = { done: false, sets: program[1][currentDay].exercises[exIdx].sets.map(s => ({...s})) };
+      }
+      workoutData[key].exercises[exIdx].done = !workoutData[key].exercises[exIdx].done;
+      save();
+      loadDay();
+      updateStats();
+    }
+
+    function updateSet(exIdx, setIdx, field, value) {
+      const key = `w${currentWeek}d${currentDay}`;
+      if (!workoutData[key]) workoutData[key] = { completed: false, exercises: [] };
+      if (!workoutData[key].exercises[exIdx]) {
+        workoutData[key].exercises[exIdx] = { done: false, sets: program[1][currentDay].exercises[exIdx].sets.map(s => ({...s})) };
+      }
+      workoutData[key].exercises[exIdx].sets[setIdx][field] = parseFloat(value) || 0;
+      save();
+      updateStats();
+    }
+
+    function completeDay() {
+      const key = `w${currentWeek}d${currentDay}`;
+      workoutData[key] = workoutData[key] || { completed: false, exercises: [] };
+      workoutData[key].completed = !workoutData[key].completed;
+      save();
+      updateStats();
+      
+      // Auto-progress to next week if all days done
+      if (currentDay === 7 && currentWeek < 16) {
+        currentWeek++;
+        currentDay = 1;
+        document.getElementById('currentWeek').textContent = currentWeek;
+      }
+      loadDay();
+      renderHistory();
+    }
+
+    function updateStats() {
+      let done = 0, volume = 0, streak = 0;
+      
+      // Calculate current week stats
+      for (let d = 1; d <= 7; d++) {
+        const key = `w${currentWeek}d${d}`;
+        if (workoutData[key]?.completed) {
+          done++;
+          if (workoutData[key].exercises) {
+            workoutData[key].exercises.forEach(ex => {
+              if (ex.sets) {
+                ex.sets.forEach(set => {
+                  volume += (set.weight || 0) * (set.reps || 0);
+                });
+              }
+            });
+          }
+        }
+      }
+      
+      // Calculate streak
+      for (let w = currentWeek; w >= 1; w--) {
+        let weekDone = 0;
+        for (let d = 1; d <= 7; d++) {
+          if (workoutData[`w${w}d${d}`]?.completed) weekDone++;
+        }
+        if (weekDone >= 5) streak++;
+        else break;
+      }
+      
+      document.getElementById('exercisesDone').textContent = done;
+      document.getElementById('totalVolume').textContent = volume.toLocaleString();
+      document.getElementById('streak').textContent = streak;
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const entries = Object.keys(workoutData).filter(k => workoutData[k].completed).slice(-5).reverse();
+      
+      if (entries.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-secondary)">No completed workouts yet</p>';
+        return;
+      }
+      
+      list.innerHTML = entries.map(key => {
+        const [w, d] = key.match(/\d+/g);
+        return `
+          <div class="history-item">
+            <span>Week ${w} - Day ${d}</span>
+            <span style="color:var(--success)">✓ Complete</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function save() {
+      localStorage.setItem('rpWorkoutData', JSON.stringify(workoutData));
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      event.target.closest('.nav-item').classList.add('active');
+    }
+
+    init();
+  </script>
+</body>
+</html>
