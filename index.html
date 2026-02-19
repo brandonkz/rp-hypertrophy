@@ -537,18 +537,25 @@
         <div class="stats">
           <div class="stat-card">
             <div class="stat-number">45+</div>
-            <div class="stat-label">Premade Plans</div>
+            <div class="stat-label">Weight Plans</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">30+</div>
+            <div class="stat-label">Calisthenics Plans</div>
           </div>
           <div class="stat-card">
             <div class="stat-number">250+</div>
             <div class="stat-label">Technique Videos</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Custom Workouts</div>
-          </div>
         </div>
       </section>
+
+      <section>
+        <h2 class="section-title">Training Types</h2>
+        <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+          <button class="muscle-btn active" onclick="setTrainingType('weights')">🏋️ Weights</button>
+          <button class="muscle-btn" onclick="setTrainingType('calisthenics')">🧘 Calisthenics</button>
+        </div>
 
       <section>
         <h2 class="section-title">Why RP Hypertrophy?</h2>
@@ -560,13 +567,18 @@
           </div>
           <div class="feature-card">
             <div class="feature-icon">💪</div>
-            <h3>Muscle Focus</h3>
-            <p>Target upper body, lower body, or specific muscles with precision.</p>
+            <h3>Weights & Calisthenics</h3>
+            <p>Choose your path: traditional weights or bodyweight mastery.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧘</div>
+            <h3>Calisthenics Skills</h3>
+            <p>Planche, front lever, muscle-up, handstand progressions.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">📋</div>
-            <h3>45+ Premade Plans</h3>
-            <p>Expert-designed workout programs for every fitness level.</p>
+            <h3>75+ Premade Plans</h3>
+            <p>45 weight programs + 30 calisthenics routines.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">🎬</div>
@@ -576,12 +588,17 @@
           <div class="feature-card">
             <div class="feature-icon">🔧</div>
             <h3>Meso Builder</h3>
-            <p>Create custom workouts tailored to your specific needs.</p>
+            <p>Create custom workouts for weights OR calisthenics.</p>
           </div>
           <div class="feature-card">
             <div class="feature-icon">📈</div>
             <h3>Progress Tracking</h3>
-            <p>Monitor your gains with detailed analytics and insights.</p>
+            <p>Track reps, sets, or skills progression over time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎖️</div>
+            <h3>Skill Badges</h3>
+            <p>Earn badges for achieving calisthenics milestones.</p>
           </div>
         </div>
       </section>
@@ -634,48 +651,96 @@
     <!-- Plans Page -->
     <div class="page" id="plans">
       <h2 class="section-title">Workout Plans</h2>
-      <div class="plans-list">
-        <div class="workout-plan">
-          <div>
-            <h4>Push Day A</h4>
-            <p>Chest, Shoulders, Triceps • 8 exercises</p>
+      
+      <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+        <button class="muscle-btn active" onclick="setTrainingType('weights')">🏋️ Weights</button>
+        <button class="muscle-btn" onclick="setTrainingType('calisthenics')">🧘 Calisthenics</button>
+      </div>
+      
+      <div id="weights-plans">
+        <div class="plans-list">
+          <div class="workout-plan">
+            <div>
+              <h4>Push Day A</h4>
+              <p>Chest, Shoulders, Triceps • 8 exercises</p>
+            </div>
+            <span class="duration">45 min</span>
           </div>
-          <span class="duration">45 min</span>
+          <div class="workout-plan">
+            <div>
+              <h4>Pull Day A</h4>
+              <p>Back, Biceps, Rear Delts • 7 exercises</p>
+            </div>
+            <span class="duration">50 min</span>
+          </div>
+          <div class="workout-plan">
+            <div>
+              <h4>Leg Day</h4>
+              <p>Quadriceps, Hamstrings, Calves • 9 exercises</p>
+            </div>
+            <span class="duration">55 min</span>
+          </div>
+          <div class="workout-plan">
+            <div>
+              <h4>Upper/Lower Hybrid</h4>
+              <p>Combined focus • 12 exercises</p>
+            </div>
+            <span class="duration">60 min</span>
+          </div>
+          <div class="workout-plan">
+            <div>
+              <h4>Hypertrophy Special</h4>
+              <p>High volume • 10 exercises</p>
+            </div>
+            <span class="duration">65 min</span>
+          </div>
         </div>
-        <div class="workout-plan">
-          <div>
-            <h4>Pull Day A</h4>
-            <p>Back, Biceps, Rear Delts • 7 exercises</p>
+      </div>
+      
+      <div id="calis-plans" style="display:none;">
+        <div class="plans-list">
+          <div class="workout-plan">
+            <div>
+              <h4>Pushup Progression</h4>
+              <p>Push, Dips, Core • 8 exercises</p>
+            </div>
+            <span class="duration">40 min</span>
           </div>
-          <span class="duration">50 min</span>
-        </div>
-        <div class="workout-plan">
-          <div>
-            <h4>Leg Day</h4>
-            <p>Quads, Hamstrings, Calves • 9 exercises</p>
+          <div class="workout-plan">
+            <div>
+              <h4>Pull & Grip</h4>
+              <p>Pull-ups, Rows, Front Lever • 7 exercises</p>
+            </div>
+            <span class="duration">45 min</span>
           </div>
-          <span class="duration">55 min</span>
-        </div>
-        <div class="workout-plan">
-          <div>
-            <h4>Upper/Lower Hybrid</h4>
-            <p>Combined focus • 12 exercises</p>
+          <div class="workout-plan">
+            <div>
+              <h4>Legs & Core</h4>
+              <p>Squat, Pistols, Abs • 8 exercises</p>
+            </div>
+            <span class="duration">40 min</span>
           </div>
-          <span class="duration">60 min</span>
-        </div>
-        <div class="workout-plan">
-          <div>
-            <h4>Hypertrophy Special</h4>
-            <p>High volume • 10 exercises</p>
+          <div class="workout-plan">
+            <div>
+              <h4>Skills Practice</h4>
+              <p>Planche, Front Lever, Muscle-up • 6 exercises</p>
+            </div>
+            <span class="duration">50 min</span>
           </div>
-          <span class="duration">65 min</span>
-        </div>
-        <div class="workout-plan">
-          <div>
-            <h4>Strength Foundation</h4>
-            <p>Low rep, high weight • 6 exercises</p>
+          <div class="workout-plan">
+            <div>
+              <h4>Handstand Fundamentals</h4>
+              <p>Wall walks, Holds, Press • 7 exercises</p>
+            </div>
+            <span class="duration">35 min</span>
           </div>
-          <span class="duration">50 min</span>
+          <div class="workout-plan">
+            <div>
+              <h4>Full Body Calisthenics</h4>
+              <p>Compound movements • 10 exercises</p>
+            </div>
+            <span class="duration">55 min</span>
+          </div>
         </div>
       </div>
     </div>
@@ -735,44 +800,56 @@
       <h2 class="section-title">Meso Builder</h2>
       
       <div class="builder-section">
-        <h3>Select Muscle Groups</h3>
+        <h3>Select Type</h3>
         <div class="muscle-group">
-          <button class="muscle-btn active">Chest</button>
-          <button class="muscle-btn">Back</button>
-          <button class="muscle-btn">Shoulders</button>
-          <button class="muscle-btn">Biceps</button>
-          <button class="muscle-btn">Triceps</button>
-          <button class="muscle-btn">Forearms</button>
-          <button class="muscle-btn">Quadriceps</button>
-          <button class="muscle-btn">Hamstrings</button>
-          <button class="muscle-btn">Glutes</button>
-          <button class="muscle-btn">Calves</button>
-          <button class="muscle-btn">Abs</button>
+          <button class="muscle-btn active" onclick="setBuilderType('weights')">🏋️ Weights</button>
+          <button class="muscle-btn" onclick="setBuilderType('calisthenics')">🧘 Calisthenics</button>
         </div>
       </div>
       
-      <div class="builder-section">
-        <h3>Exercises for Chest</h3>
+      <div class="builder-section" id="weights-builder">
+        <h3>Exercises (Weights)</h3>
         <div class="plans-list">
           <div class="workout-plan">
-            <div>
-              <h4>Incline Barbell Bench Press</h4>
-              <p>4 sets • 8-12 reps</p>
-            </div>
+            <div><h4>Incline Barbell Bench Press</h4><p>4 sets • 8-12 reps</p></div>
             <span class="duration">+ Add</span>
           </div>
           <div class="workout-plan">
-            <div>
-              <h4>Flat Dumbbell Press</h4>
-              <p>3 sets • 10-12 reps</p>
-            </div>
+            <div><h4>Flat Dumbbell Press</h4><p>3 sets • 10-12 reps</p></div>
             <span class="duration">+ Add</span>
           </div>
           <div class="workout-plan">
-            <div>
-              <h4>Cable Flys</h4>
-              <p>3 sets • 12-15 reps</p>
-            </div>
+            <div><h4>Cable Flys</h4><p>3 sets • 12-15 reps</p></div>
+            <span class="duration">+ Add</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="builder-section" id="calisthenics-builder" style="display:none;">
+        <h3>Exercises (Calisthenics)</h3>
+        <div class="plans-list">
+          <div class="workout-plan">
+            <div><h4>Push-ups (Weighted)</h4><p>4 sets • 8-15 reps</p></div>
+            <span class="duration">+ Add</span>
+          </div>
+          <div class="workout-plan">
+            <div><h4>Dips (Weighted)</h4><p>4 sets • 6-12 reps</p></div>
+            <span class="duration">+ Add</span>
+          </div>
+          <div class="workout-plan">
+            <div><h4>Pull-ups</h4><p>4 sets • 5-12 reps</p></div>
+            <span class="duration">+ Add</span>
+          </div>
+          <div class="workout-plan">
+            <div><h4>Muscle-up</h4><p>3 sets • 3-6 reps</p></div>
+            <span class="duration">+ Add</span>
+          </div>
+          <div class="workout-plan">
+            <div><h4>Handstand Push-ups</h4><p>3 sets • 5-10 reps</p></div>
+            <span class="duration">+ Add</span>
+          </div>
+          <div class="workout-plan">
+            <div><h4>Australian Pull-ups</h4><p>3 sets • 8-15 reps</p></div>
             <span class="duration">+ Add</span>
           </div>
         </div>
@@ -882,6 +959,44 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       deferredPrompt = e;
     });
+  </script>
+  
+  <script>
+    let currentTrainingType = 'weights';
+    
+    function setTrainingType(type) {
+      currentTrainingType = type;
+      document.querySelectorAll('.muscle-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      const weightsPlans = document.getElementById('weights-plans');
+      const calisPlans = document.getElementById('calis-plans');
+      
+      if (weightsPlans && calisPlans) {
+        if (type === 'weights') {
+          weightsPlans.style.display = 'block';
+          calisPlans.style.display = 'none';
+        } else {
+          weightsPlans.style.display = 'none';
+          calisPlans.style.display = 'block';
+        }
+      }
+    }
+    
+    function setBuilderType(type) {
+      const weightsBuilder = document.getElementById('weights-builder');
+      const calisBuilder = document.getElementById('calisthenics-builder');
+      
+      if (weightsBuilder && calisBuilder) {
+        if (type === 'weights') {
+          weightsBuilder.style.display = 'block';
+          calisBuilder.style.display = 'none';
+        } else {
+          weightsBuilder.style.display = 'none';
+          calisBuilder.style.display = 'block';
+        }
+      }
+    }
   </script>
 </body>
 </html>
